@@ -1,0 +1,89 @@
+name: update
+
+on:
+  workflow_dispatch:
+  # uncomment to enable the weekly schedule only after reviewing the first manual run
+  # schedule:
+  #   - cron: "0 6 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  analisar:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    outputs:
+      pr: ${{ steps.pr.outputs.url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Check ALCDEF for new observations
+        id: monitor
+        run: |
+          python -m src.monitor --output "$RUNNER_TEMP/changed.txt"
+          echo "changed=$(cat "$RUNNER_TEMP/changed.txt")" >> "$GITHUB_OUTPUT"
+      - name: Rerun the analysis and open a pull request
+        id: pr
+        if: steps.monitor.outputs.changed != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CHANGED: ${{ steps.monitor.outputs.changed }}
+        run: |
+          cp results/validation.csv "$RUNNER_TEMP/old.csv"
+          python -m src.run_all --only $CHANGED --skip-recovery
+          {
+            echo "New ALCDEF data for: $CHANGED"
+            echo
+            python -m src.report "$RUNNER_TEMP/old.csv" results/validation.csv
+            echo
+            echo "A person must check any change before it is merged."
+          } > "$RUNNER_TEMP/body.md"
+          branch="update/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add results state references/access_log.csv
+          git commit -m "Update results for asteroids: $CHANGED"
+          git push origin "$branch"
+          url=$(gh pr create --base main --head "$branch" \
+            --title "Period update: $CHANGED" --body-file "$RUNNER_TEMP/body.md")
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+
+  publicar:
+    needs: analisar
+    if: needs.analisar.outputs.pr != ''
+    runs-on: ubuntu-latest
+    environment: publicacao
+    permissions:
+      contents: write
+      pull-requests: read
+    steps:
+      - name: Require the pull request to be merged
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR: ${{ needs.analisar.outputs.pr }}
+        run: test "$(gh pr view "$PR" --json state --jq .state)" = "MERGED"
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - uses: quarto-dev/quarto-actions/setup@v2
+      - uses: quarto-dev/quarto-actions/publish@v2
+        with:
+          target: gh-pages
+          path: site
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
