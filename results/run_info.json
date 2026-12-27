@@ -1,0 +1,16 @@
+{
+  "run_date": "2026-12-27",
+  "seed": 20261227,
+  "time_system": "JD (UTC), mid-exposure, observer frame (no light-time correction)",
+  "period_method": "Lomb-Scargle with per-session offsets (astropy LombScargleMultiband)",
+  "lcdb_release": "Oct 01, 2023",
+  "python": "3.12.16",
+  "packages": {
+    "astropy": "8.0.3",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "plotly": "7.3.0"
+  }
+}
