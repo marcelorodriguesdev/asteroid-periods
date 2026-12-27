@@ -1,0 +1,66 @@
+# Every analysis constant lives here. Units are given in the comments.
+seed: 20261227
+
+sources:
+  alcdef_search_url: https://www.alcdef.org/php/alcdef_GenerateALCDEFPage.php
+  lcdb_zip_url: https://minplanobs.org/MPInfo/datazips/LCLIST_PUB_CURRENT.zip
+  lcdb_summary_member: lc_summary_pub.txt
+
+download:
+  request_delay_seconds: 3.0  # pause before every request
+  timeout_seconds: 300
+  sessions_per_request: 200  # lightcurve blocks per download POST
+  user_agent: asteroid-periods-research-script
+
+selection:
+  n_targets: 15
+  number_min: 1
+  number_max: 3000
+  max_candidates: 80  # stop after this many ALCDEF lookups
+  lcdb_quality: ["2", "2+", "3-", "3"]
+  period_hours_min: 3.0
+  period_hours_max: 30.0
+  min_sessions_in_apparition: 5
+  min_nights_in_apparition: 4
+
+apparition_gap_days: 90.0
+
+dedupe:
+  # Point-level key: same object, date and time, filter and magnitude band.
+  key: [object_number, jd, filter, magband]
+  jd_decimals: 5  # days; the standard asks for at least 5 decimals
+
+cleaning:
+  max_mag_error: 0.5  # magnitudes
+  sigma_clip: 5.0  # robust sigmas about the session median
+  min_points_per_session: 5
+
+periodogram:
+  peak_period_hours_min: 1.0
+  peak_period_hours_max: 60.0
+  oversample: 5  # frequency step = 1 / (oversample * time span in days)
+  fourier_order: 4  # harmonics used to count maxima
+  min_peak_prominence_fraction: 0.15  # of the model's peak-to-peak range
+  bootstrap_samples: 100  # session block bootstrap
+  bootstrap_half_width: 3.0  # in units of 1 / time span
+
+quality:
+  min_points: 100
+  min_nights: 3
+  min_phase_coverage: 0.9  # fraction of occupied phase bins
+  phase_bins: 20
+  clean_amplitude_to_rms: 2.0  # model peak-to-peak / residual RMS
+
+validation:
+  period_rtol: 0.01  # relative difference counted as agreement
+
+recovery:
+  periods_hours: [3.5, 5.0, 8.0, 12.0, 20.0, 30.0]
+  noise_mag: [0.01, 0.03, 0.1, 0.2]
+  trials: 5
+  amplitude_mag: 0.15  # semi-amplitude of the twice-per-rotation term
+  first_harmonic_mag: 0.03  # once-per-rotation term (unequal maxima)
+  offset_scatter_mag: 0.3  # random zero point per session
+
+figures:
+  fold_bins: 100  # only binned folds are published
