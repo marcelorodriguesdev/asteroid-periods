@@ -1,0 +1,48 @@
+url,access_date,excerpt_used,status
+https://www.alcdef.org/,2026-12-27,"""Download and review the latest ALCDEF standards PDF""; 2025-08-01 duplicate review notice",verified
+https://www.alcdef.org/robots.txt,2026-12-27,HTTP 404: no robots.txt published,verified
+https://www.alcdef.org/php/alcdef_dataPolicy.html,2026-12-27,"""Your data will not be distributed by any means other than through the ALCDEF and NASA PDS data systems""; use ""to aid in scientific research""",verified
+https://www.alcdef.org/docs/ALCDEF_Standard.pdf,2026-12-27,"ALCDEF standard v2.3.0 (2024-03-04): sections 1-2 and 5, keywords and DATA line format",verified
+https://www.alcdef.org/php/alcdef_searchDocs.html,2026-12-27,Object search options (whole word match by number),verified
+https://www.alcdef.org/php/alcdef_GenerateALCDEFPage.php,2026-12-27,"Search, object page and a two-session test download (object 1) to learn the web form",verified
+https://minplanobs.org/mpinfo/php/lcdb.php,2026-12-27,"""Latest Public Release ... 2023 October 1""; credit format Warner et al. (2009); ""All rights reserved""",verified
+https://minplanobs.org/MPInfo/datazips/LCLIST_PUB_CURRENT.zip,2026-12-27,"readme.pdf (column map, U code) and lc_summary_pub.txt",verified
+https://api.crossref.org/works,2026-12-27,"Warner, Harris, Pravec, The asteroid lightcurve database, Icarus 202(1), 134-146, doi 10.1016/j.icarus.2009.02.003",verified
+https://www.alcdef.org/php/alcdef_GenerateALCDEFPage.php,2026-12-27,search for object 2309,verified
+https://www.alcdef.org/php/alcdef_GenerateALCDEFPage.php,2026-12-27,search for object 155,verified
+https://www.alcdef.org/php/alcdef_GenerateALCDEFPage.php,2026-12-27,search for object 570,verified
+https://www.alcdef.org/php/alcdef_GenerateALCDEFPage.php,2026-12-27,search for object 1523,verified
+https://www.alcdef.org/php/alcdef_GenerateALCDEFPage.php,2026-12-27,search for object 515,verified
+https://www.alcdef.org/php/alcdef_GenerateALCDEFPage.php,2026-12-27,search for object 1957,verified
+https://www.alcdef.org/php/alcdef_GenerateALCDEFPage.php,2026-12-27,search for object 152,verified
+https://www.alcdef.org/php/alcdef_GenerateALCDEFPage.php,2026-12-27,search for object 1114,verified
+https://www.alcdef.org/php/alcdef_GenerateALCDEFPage.php,2026-12-27,search for object 706,verified
+https://www.alcdef.org/php/alcdef_GenerateALCDEFPage.php,2026-12-27,search for object 1708,verified
+https://www.alcdef.org/php/alcdef_GenerateALCDEFPage.php,2026-12-27,search for object 590,verified
+https://www.alcdef.org/php/alcdef_GenerateALCDEFPage.php,2026-12-27,search for object 2358,verified
+https://www.alcdef.org/php/alcdef_GenerateALCDEFPage.php,2026-12-27,search for object 352,verified
+https://www.alcdef.org/php/alcdef_GenerateALCDEFPage.php,2026-12-27,search for object 221,verified
+https://www.alcdef.org/php/alcdef_GenerateALCDEFPage.php,2026-12-27,search for object 1343,verified
+https://www.alcdef.org/php/alcdef_GenerateALCDEFPage.php,2026-12-27,search for object 30,verified
+https://www.alcdef.org/php/alcdef_GenerateALCDEFPage.php,2026-12-27,search for object 234,verified
+https://www.alcdef.org/php/alcdef_GenerateALCDEFPage.php,2026-12-27,search for object 141,verified
+https://www.alcdef.org/php/alcdef_GenerateALCDEFPage.php,2026-12-27,search for object 2309,verified
+https://www.alcdef.org/php/alcdef_GenerateALCDEFPage.php,2026-12-27,Result table layout for a search with several matches (number 2309),verified
+https://www.alcdef.org/php/alcdef_GenerateALCDEFPage.php,2026-12-27,search for object 2309,verified
+https://www.alcdef.org/php/alcdef_GenerateALCDEFPage.php,2026-12-27,session list of object 2309,verified
+https://api.crossref.org/works/10.1088/0004-637X/812/1/18,2026-12-27,Bibliographic metadata of VanderPlas & Ivezic 2015,verified
+https://api.crossref.org/works/10.1007/BF00648343,2026-12-27,Bibliographic metadata of Lomb 1976,verified
+https://api.crossref.org/works/10.1086/160554,2026-12-27,Bibliographic metadata of Scargle 1982,verified
+https://api.crossref.org/works/10.3847/1538-4357/ac7c74,2026-12-27,Bibliographic metadata of Astropy Collaboration 2022,verified
+https://docs.astropy.org/en/stable/timeseries/lombscarglemb.html,2026-12-27,Page retrieved for the multiband periodogram reference,verified
+https://raw.githubusercontent.com/quarto-dev/quarto-actions/main/publish/README.md,2026-12-27,publish@v2 with target gh-pages; contents: write; one local quarto publish first,verified
+https://api.github.com/repos/{owner}/{repo}/releases/latest,2026-12-27,"Latest tags of actions/checkout, setup-python, upload-artifact and quarto-actions",verified
+https://www.alcdef.org/php/alcdef_dataPolicy.html,2026-12-27,Search for a redistribution licence,unverified: no licence is stated
+https://www.alcdef.org/php/alcdef_GenerateALCDEFPage.php,2026-12-27,Object page of 2309 to diagnose a parser error,verified
+https://www.alcdef.org/php/alcdef_GenerateALCDEFPage.php,2026-12-27,search for object 2309,verified
+https://www.alcdef.org/php/alcdef_GenerateALCDEFPage.php,2026-12-27,search for object 155,verified
+https://www.alcdef.org/php/alcdef_GenerateALCDEFPage.php,2026-12-27,session list of object 155,verified
+https://www.alcdef.org/php/alcdef_GenerateALCDEFPage.php,2026-12-27,"ALCDEF file for object 155, part 0",verified
+https://www.alcdef.org/php/alcdef_GenerateALCDEFPage.php,2026-12-27,search for object 570,verified
+https://www.alcdef.org/php/alcdef_GenerateALCDEFPage.php,2026-12-27,session list of object 570,verified
+https://www.alcdef.org/php/alcdef_GenerateALCDEFPage.php,2026-12-27,"ALCDEF file for object 570, part 0",unverified: 500 Server Error: Internal Server Error for url: https://www.alcdef.org/php/alcdef_GenerateALCDEFPage.php
