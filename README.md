@@ -4,8 +4,8 @@ Measures rotation periods of asteroids from public time-series photometry in
 [ALCDEF](https://www.alcdef.org/) and compares them with the
 [Lightcurve Database (LCDB)](https://minplanobs.org/mpinfo/php/lcdb.php).
 
-[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/<user>/<repo>/HEAD)
-· [Site (GitHub Pages)](https://<user>.github.io/<repo>/)
+[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/marcelorodriguesdev/asteroid-periods/HEAD)
+· [Site (GitHub Pages)](https://marcelorodriguesdev.github.io/asteroid-periods/)
 
 ![Phase-folded light curves](results/figures/folded.png)
 
@@ -122,10 +122,10 @@ if publication must always wait for the environment approval.
    if preferred.
 4. Settings > Actions > General > Workflow permissions: allow GitHub Actions to
    create and approve pull requests (needed by `analisar`).
-5. Run `quarto publish gh-pages site` once from your machine to create the
-   `gh-pages` branch, then select it under Settings > Pages.
+5. In a fork: run `quarto publish gh-pages site` once from your machine to
+   create the `gh-pages` branch, then select it under Settings > Pages.
 
 ## How to cite
 
-See `CITATION.cff` (fill the placeholders first). Also cite the LCDB
+See `CITATION.cff`. Also cite the LCDB
 (Warner et al., 2009) and credit the ALCDEF observers.

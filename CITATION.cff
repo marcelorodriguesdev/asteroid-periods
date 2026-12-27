@@ -3,10 +3,9 @@ message: "If you use this software, please cite it as below."
 title: "Asteroid rotation periods from ALCDEF photometry"
 type: software
 authors:
-  - family-names: "<FAMILY NAME>"
-    given-names: "<GIVEN NAMES>"
-    orcid: "https://orcid.org/0000-0000-0000-0000"  # placeholder
-version: "<VERSION>"
-date-released: "<YYYY-MM-DD>"
-repository-code: "https://github.com/<user>/<repo>"
+  - family-names: "Rodrigues Silva"
+    given-names: "Marcelo"
+version: "0.1.0"
+date-released: "2026-12-27"
+repository-code: "https://github.com/marcelorodriguesdev/asteroid-periods"
 license: MIT
