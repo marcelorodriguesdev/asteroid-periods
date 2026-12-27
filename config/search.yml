@@ -9,7 +9,7 @@ sources:
 download:
   request_delay_seconds: 3.0  # pause before every request
   timeout_seconds: 300
-  sessions_per_request: 200  # lightcurve blocks per download POST
+  sessions_per_request: 50  # lightcurve blocks per download POST
   user_agent: asteroid-periods-research-script
 
 selection:
