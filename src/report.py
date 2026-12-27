@@ -182,16 +182,16 @@ def fold_figure(folded: pd.DataFrame, validation: pd.DataFrame) -> go.Figure:
             {
                 "label": label,
                 "method": "update",
-                "args": [{"visible": shown}, {"title": label}],
+                "args": [{"visible": shown}],
             }
         )
     figure.update_layout(
-        title=buttons[0]["label"] if buttons else "No light curves",
+        title=None if buttons else "No light curves",
         updatemenus=[{"buttons": buttons, "x": 0, "y": 1.2, "xanchor": "left"}],
         xaxis_title="Rotation phase (cycles)",
         yaxis_title="Magnitude, session offsets removed",
         yaxis_autorange="reversed",
-        margin={"t": 130},
+        margin={"t": 90},
     )
     return figure
 
