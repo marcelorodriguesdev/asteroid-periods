@@ -1,0 +1,13 @@
+data/raw/
+data/processed/
+.venv/
+_site/
+site/_site/
+site/.quarto/
+/.quarto/
+*.ipynb_checkpoints
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+*.log
