@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Asteroid rotation periods from ALCDEF photometry"
+type: software
+authors:
+  - family-names: "<FAMILY NAME>"
+    given-names: "<GIVEN NAMES>"
+    orcid: "https://orcid.org/0000-0000-0000-0000"  # placeholder
+version: "<VERSION>"
+date-released: "<YYYY-MM-DD>"
+repository-code: "https://github.com/<user>/<repo>"
+license: MIT
