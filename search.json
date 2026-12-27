@@ -1,10 +1,52 @@
 [
   {
-    "objectID": "references.html",
-    "href": "references.html",
-    "title": "References",
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Asteroid rotation periods from ALCDEF photometry",
     "section": "",
-    "text": "ALCDEF. (n.d.). ALCDEF database. ALCDEF. Retrieved December 27, 2026, from https://www.alcdef.org/\nALCDEF. (n.d.). ALCDEF privacy and data policy. ALCDEF. Retrieved December 27, 2026, from https://www.alcdef.org/php/alcdef_dataPolicy.html\nALCDEF. (2024). The Asteroid Lightcurve Data Exchange Format standard (v. 2.3.0). ALCDEF. Retrieved December 27, 2026, from https://www.alcdef.org/docs/ALCDEF_Standard.pdf\nAstropy Collaboration. (2022). The Astropy Project: Sustaining and growing a community-oriented open-source project and the latest major release (v5.0) of the core package. The Astrophysical Journal, 935(2), Article 167. https://doi.org/10.3847/1538-4357/ac7c74\nAstropy Developers. (n.d.). Multiband Lomb-Scargle periodograms. Astropy. Retrieved December 27, 2026, from https://docs.astropy.org/en/stable/timeseries/lombscarglemb.html\nLomb, N. R. (1976). Least-squares frequency analysis of unequally spaced data. Astrophysics and Space Science, 39(2), 447–462. https://doi.org/10.1007/BF00648343\nMinorPlanet.info. (n.d.). Asteroid Lightcurve Database (LCDB). MinorPlanet.info. Retrieved December 27, 2026, from https://minplanobs.org/mpinfo/php/lcdb.php\nMinorPlanet.info. (2023). LCDB public release of October 1, 2023 [Data set and readme]. MinorPlanet.info. Retrieved December 27, 2026, from https://minplanobs.org/MPInfo/datazips/LCLIST_PUB_CURRENT.zip\nQuarto Development Team. (n.d.). Quarto publish action. GitHub. Retrieved December 27, 2026, from https://github.com/quarto-dev/quarto-actions/blob/main/publish/README.md\nScargle, J. D. (1982). Studies in astronomical time series analysis. II. Statistical aspects of spectral analysis of unevenly spaced data. The Astrophysical Journal, 263, 835. https://doi.org/10.1086/160554\nVanderPlas, J. T., & Ivezić, Ž. (2015). Periodograms for multiband astronomical time series. The Astrophysical Journal, 812(1), Article 18. https://doi.org/10.1088/0004-637X/812/1/18\nWarner, B. D., Harris, A. W., & Pravec, P. (2009). The asteroid lightcurve database. Icarus, 202(1), 134–146. https://doi.org/10.1016/j.icarus.2009.02.003\nVerification notes. For the journal articles, only the bibliographic metadata was checked (Crossref, accessed December 27, 2026); the full texts were not consulted. Unverified: (1) a licence allowing redistribution of ALCDEF data, because none is published on the pages consulted; (2) a literature source for the two-maxima assumption used to choose between a period and its double, because none was consulted."
+    "text": "Independent re-analysis of public time-series photometry from ALCDEF, compared with periods published in the Lightcurve Database (LCDB). No new period is claimed.\n\n\n15 asteroids analysed. Run date: 2026-12-27. LCDB release: Oct 01, 2023.\n\n\n\n\n\nclass\nasteroids\n\n\n\n\nagrees\n10\n\n\ninsufficient data\n2\n\n\ndisagrees\n2\n\n\nagrees with double-period\n1"
+  },
+  {
+    "objectID": "index.html#scope",
+    "href": "index.html#scope",
+    "title": "Asteroid rotation periods from ALCDEF photometry",
+    "section": "",
+    "text": "Independent re-analysis of public time-series photometry from ALCDEF, compared with periods published in the Lightcurve Database (LCDB). No new period is claimed.\n\n\n15 asteroids analysed. Run date: 2026-12-27. LCDB release: Oct 01, 2023.\n\n\n\n\n\nclass\nasteroids\n\n\n\n\nagrees\n10\n\n\ninsufficient data\n2\n\n\ndisagrees\n2\n\n\nagrees with double-period\n1"
+  },
+  {
+    "objectID": "index.html#main-caveat",
+    "href": "index.html#main-caveat",
+    "title": "Asteroid rotation periods from ALCDEF photometry",
+    "section": "Main caveat",
+    "text": "Main caveat\nAgreement is a consistency check, not an independent confirmation: LCDB periods are often derived from the same observations that are in ALCDEF. The sample was also restricted to asteroids with LCDB quality U ≥ 2, periods of 3–30 h and dense coverage, so the agreement rate does not apply to asteroids in general."
+  },
+  {
+    "objectID": "validation.html",
+    "href": "validation.html",
+    "title": "Validation",
+    "section": "",
+    "text": "number ↕\nname ↕\nperiod_hours ↕\nlcdb_period_hours ↕\nclass ↕\n\n\n\n\n30\nUrania\n16.3881\n13.686\ninsufficient data\n\n\n141\nLumen\n19.9103\n19.87\nagrees\n\n\n155\nScylla\n7.9582\n7.9597\nagrees\n\n\n221\nEos\n10.4486\n10.443\nagrees\n\n\n234\nBarbara\n26.4975\n26.4744\nagrees\n\n\n515\nAthalia\n10.6316\n10.636\nagrees\n\n\n590\nTomyris\n5.5536\n5.5525\nagrees\n\n\n706\nHirundo\n22.075\n22.027\ninsufficient data\n\n\n845\nNaema\n13.3762\n20.892\ndisagrees\n\n\n1114\nLorraine\n36.4191\n20.71\ndisagrees\n\n\n1343\nNicole\n14.7791\n14.76\nagrees\n\n\n1708\nPolit\n7.5139\n7.52\nagrees\n\n\n1957\nAngara\n7.343\n3.67\nagrees with double-period\n\n\n2358\nBahner\n10.8448\n10.848\nagrees\n\n\n2507\nBobone\n4.9856\n4.986\nagrees"
+  },
+  {
+    "objectID": "validation.html#comparison-with-the-lcdb",
+    "href": "validation.html#comparison-with-the-lcdb",
+    "title": "Validation",
+    "section": "",
+    "text": "number ↕\nname ↕\nperiod_hours ↕\nlcdb_period_hours ↕\nclass ↕\n\n\n\n\n30\nUrania\n16.3881\n13.686\ninsufficient data\n\n\n141\nLumen\n19.9103\n19.87\nagrees\n\n\n155\nScylla\n7.9582\n7.9597\nagrees\n\n\n221\nEos\n10.4486\n10.443\nagrees\n\n\n234\nBarbara\n26.4975\n26.4744\nagrees\n\n\n515\nAthalia\n10.6316\n10.636\nagrees\n\n\n590\nTomyris\n5.5536\n5.5525\nagrees\n\n\n706\nHirundo\n22.075\n22.027\ninsufficient data\n\n\n845\nNaema\n13.3762\n20.892\ndisagrees\n\n\n1114\nLorraine\n36.4191\n20.71\ndisagrees\n\n\n1343\nNicole\n14.7791\n14.76\nagrees\n\n\n1708\nPolit\n7.5139\n7.52\nagrees\n\n\n1957\nAngara\n7.343\n3.67\nagrees with double-period\n\n\n2358\nBahner\n10.8448\n10.848\nagrees\n\n\n2507\nBobone\n4.9856\n4.986\nagrees"
+  },
+  {
+    "objectID": "validation.html#agreement-classes",
+    "href": "validation.html#agreement-classes",
+    "title": "Validation",
+    "section": "Agreement classes",
+    "text": "Agreement classes\n\n\n\n\n\n\n\nClass\nMeaning\n\n\n\n\nagrees\nadopted period within the relative tolerance of the LCDB value\n\n\nagrees with double-period\nthe other candidate, or a factor of two, matches\n\n\ndisagrees\nenough data, neither matches\n\n\nno published period\nLCDB lists none\n\n\ninsufficient data\ntoo few points, nights or too little phase coverage"
+  },
+  {
+    "objectID": "validation.html#synthetic-recovery-test",
+    "href": "validation.html#synthetic-recovery-test",
+    "title": "Validation",
+    "section": "Synthetic recovery test",
+    "text": "Synthetic recovery test\nDouble-peaked signals with known periods, injected on the real sampling."
   },
   {
     "objectID": "methods.html",
@@ -91,52 +133,10 @@
     "text": "Phase-folded light curves\nBinned values after removing one zero point per session. Raw photometry is not republished; get it from ALCDEF."
   },
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Asteroid rotation periods from ALCDEF photometry",
+    "objectID": "references.html",
+    "href": "references.html",
+    "title": "References",
     "section": "",
-    "text": "Independent re-analysis of public time-series photometry from ALCDEF, compared with periods published in the Lightcurve Database (LCDB). No new period is claimed.\n\n\n15 asteroids analysed. Run date: 2026-12-27. LCDB release: Oct 01, 2023.\n\n\n\n\n\nclass\nasteroids\n\n\n\n\nagrees\n10\n\n\ninsufficient data\n2\n\n\ndisagrees\n2\n\n\nagrees with double-period\n1"
-  },
-  {
-    "objectID": "index.html#scope",
-    "href": "index.html#scope",
-    "title": "Asteroid rotation periods from ALCDEF photometry",
-    "section": "",
-    "text": "Independent re-analysis of public time-series photometry from ALCDEF, compared with periods published in the Lightcurve Database (LCDB). No new period is claimed.\n\n\n15 asteroids analysed. Run date: 2026-12-27. LCDB release: Oct 01, 2023.\n\n\n\n\n\nclass\nasteroids\n\n\n\n\nagrees\n10\n\n\ninsufficient data\n2\n\n\ndisagrees\n2\n\n\nagrees with double-period\n1"
-  },
-  {
-    "objectID": "index.html#main-caveat",
-    "href": "index.html#main-caveat",
-    "title": "Asteroid rotation periods from ALCDEF photometry",
-    "section": "Main caveat",
-    "text": "Main caveat\nAgreement is a consistency check, not an independent confirmation: LCDB periods are often derived from the same observations that are in ALCDEF. The sample was also restricted to asteroids with LCDB quality U ≥ 2, periods of 3–30 h and dense coverage, so the agreement rate does not apply to asteroids in general."
-  },
-  {
-    "objectID": "validation.html",
-    "href": "validation.html",
-    "title": "Validation",
-    "section": "",
-    "text": "number ↕\nname ↕\nperiod_hours ↕\nlcdb_period_hours ↕\nclass ↕\n\n\n\n\n30\nUrania\n16.3881\n13.686\ninsufficient data\n\n\n141\nLumen\n19.9103\n19.87\nagrees\n\n\n155\nScylla\n7.9582\n7.9597\nagrees\n\n\n221\nEos\n10.4486\n10.443\nagrees\n\n\n234\nBarbara\n26.4975\n26.4744\nagrees\n\n\n515\nAthalia\n10.6316\n10.636\nagrees\n\n\n590\nTomyris\n5.5536\n5.5525\nagrees\n\n\n706\nHirundo\n22.075\n22.027\ninsufficient data\n\n\n845\nNaema\n13.3762\n20.892\ndisagrees\n\n\n1114\nLorraine\n36.4191\n20.71\ndisagrees\n\n\n1343\nNicole\n14.7791\n14.76\nagrees\n\n\n1708\nPolit\n7.5139\n7.52\nagrees\n\n\n1957\nAngara\n7.343\n3.67\nagrees with double-period\n\n\n2358\nBahner\n10.8448\n10.848\nagrees\n\n\n2507\nBobone\n4.9856\n4.986\nagrees"
-  },
-  {
-    "objectID": "validation.html#comparison-with-the-lcdb",
-    "href": "validation.html#comparison-with-the-lcdb",
-    "title": "Validation",
-    "section": "",
-    "text": "number ↕\nname ↕\nperiod_hours ↕\nlcdb_period_hours ↕\nclass ↕\n\n\n\n\n30\nUrania\n16.3881\n13.686\ninsufficient data\n\n\n141\nLumen\n19.9103\n19.87\nagrees\n\n\n155\nScylla\n7.9582\n7.9597\nagrees\n\n\n221\nEos\n10.4486\n10.443\nagrees\n\n\n234\nBarbara\n26.4975\n26.4744\nagrees\n\n\n515\nAthalia\n10.6316\n10.636\nagrees\n\n\n590\nTomyris\n5.5536\n5.5525\nagrees\n\n\n706\nHirundo\n22.075\n22.027\ninsufficient data\n\n\n845\nNaema\n13.3762\n20.892\ndisagrees\n\n\n1114\nLorraine\n36.4191\n20.71\ndisagrees\n\n\n1343\nNicole\n14.7791\n14.76\nagrees\n\n\n1708\nPolit\n7.5139\n7.52\nagrees\n\n\n1957\nAngara\n7.343\n3.67\nagrees with double-period\n\n\n2358\nBahner\n10.8448\n10.848\nagrees\n\n\n2507\nBobone\n4.9856\n4.986\nagrees"
-  },
-  {
-    "objectID": "validation.html#agreement-classes",
-    "href": "validation.html#agreement-classes",
-    "title": "Validation",
-    "section": "Agreement classes",
-    "text": "Agreement classes\n\n\n\n\n\n\n\nClass\nMeaning\n\n\n\n\nagrees\nadopted period within the relative tolerance of the LCDB value\n\n\nagrees with double-period\nthe other candidate, or a factor of two, matches\n\n\ndisagrees\nenough data, neither matches\n\n\nno published period\nLCDB lists none\n\n\ninsufficient data\ntoo few points, nights or too little phase coverage"
-  },
-  {
-    "objectID": "validation.html#synthetic-recovery-test",
-    "href": "validation.html#synthetic-recovery-test",
-    "title": "Validation",
-    "section": "Synthetic recovery test",
-    "text": "Synthetic recovery test\nDouble-peaked signals with known periods, injected on the real sampling."
+    "text": "ALCDEF. (n.d.). ALCDEF database. ALCDEF. Retrieved December 27, 2026, from https://www.alcdef.org/\nALCDEF. (n.d.). ALCDEF privacy and data policy. ALCDEF. Retrieved December 27, 2026, from https://www.alcdef.org/php/alcdef_dataPolicy.html\nALCDEF. (2024). The Asteroid Lightcurve Data Exchange Format standard (v. 2.3.0). ALCDEF. Retrieved December 27, 2026, from https://www.alcdef.org/docs/ALCDEF_Standard.pdf\nAstropy Collaboration. (2022). The Astropy Project: Sustaining and growing a community-oriented open-source project and the latest major release (v5.0) of the core package. The Astrophysical Journal, 935(2), Article 167. https://doi.org/10.3847/1538-4357/ac7c74\nAstropy Developers. (n.d.). Multiband Lomb-Scargle periodograms. Astropy. Retrieved December 27, 2026, from https://docs.astropy.org/en/stable/timeseries/lombscarglemb.html\nLomb, N. R. (1976). Least-squares frequency analysis of unequally spaced data. Astrophysics and Space Science, 39(2), 447–462. https://doi.org/10.1007/BF00648343\nMinorPlanet.info. (n.d.). Asteroid Lightcurve Database (LCDB). MinorPlanet.info. Retrieved December 27, 2026, from https://minplanobs.org/mpinfo/php/lcdb.php\nMinorPlanet.info. (2023). LCDB public release of October 1, 2023 [Data set and readme]. MinorPlanet.info. Retrieved December 27, 2026, from https://minplanobs.org/MPInfo/datazips/LCLIST_PUB_CURRENT.zip\nQuarto Development Team. (n.d.). Quarto publish action. GitHub. Retrieved December 27, 2026, from https://github.com/quarto-dev/quarto-actions/blob/main/publish/README.md\nScargle, J. D. (1982). Studies in astronomical time series analysis. II. Statistical aspects of spectral analysis of unevenly spaced data. The Astrophysical Journal, 263, 835. https://doi.org/10.1086/160554\nVanderPlas, J. T., & Ivezić, Ž. (2015). Periodograms for multiband astronomical time series. The Astrophysical Journal, 812(1), Article 18. https://doi.org/10.1088/0004-637X/812/1/18\nWarner, B. D., Harris, A. W., & Pravec, P. (2009). The asteroid lightcurve database. Icarus, 202(1), 134–146. https://doi.org/10.1016/j.icarus.2009.02.003\nVerification notes. For the journal articles, only the bibliographic metadata was checked (Crossref, accessed December 27, 2026); the full texts were not consulted. Unverified: (1) a licence allowing redistribution of ALCDEF data, because none is published on the pages consulted; (2) a literature source for the two-maxima assumption used to choose between a period and its double, because none was consulted."
   }
 ]
