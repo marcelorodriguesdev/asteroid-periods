@@ -1,7 +1,9 @@
+import dataclasses
 import json
 
 import pandas as pd
 import pytest
+import requests
 
 from src import monitor, report, run_all, select_targets, settings
 from tests import fakes
@@ -47,11 +49,47 @@ def test_select_targets(config, tmp_path, monkeypatch):
     monkeypatch.setattr(select_targets, "download_object", lambda *a: [])
     config["selection"]["n_targets"] = 1
     log = tmp_path / "log.csv"
-    table = select_targets.select_targets(lcdb_table(), "x", config, tmp_path, log)
+    table, skipped = select_targets.select_targets(
+        lcdb_table(), "x", config, tmp_path, log
+    )
+    assert skipped.empty
     assert table["number"].tolist() == [7]
     config["selection"]["n_targets"] = 2
     with pytest.raises(RuntimeError):
         select_targets.select_targets(lcdb_table(), "x", config, tmp_path, log)
+
+
+@pytest.mark.parametrize("status", [500, 503])
+def test_select_targets_download_error(config, tmp_path, monkeypatch, status):
+    table = lcdb_table().assign(number=[7, 9], binary=["", ""])
+
+    def listing(session, number, *args):
+        return dataclasses.replace(fakes.listing(), number=number)
+
+    def download(session, found, *args):
+        if found.number == 7:
+            response = requests.Response()
+            response.status_code = status
+            raise requests.HTTPError("failed", response=response)
+
+    monkeypatch.setattr(select_targets, "fetch_listing", listing)
+    monkeypatch.setattr(select_targets, "download_object", download)
+    config["selection"]["n_targets"] = 1
+    args = (table, "x", config, tmp_path, tmp_path / "log.csv")
+    if status != 500:
+        # Only HTTP 500 is skipped; seed order may reach 9 first.
+        config["selection"]["n_targets"] = 2
+        with pytest.raises(requests.HTTPError):
+            select_targets.select_targets(*args)
+        return
+    config["selection"]["n_targets"] = 2
+    config["selection"]["max_candidates"] = 2
+    with pytest.raises(RuntimeError):
+        select_targets.select_targets(*args)
+    config["selection"]["n_targets"] = 1
+    targets, skipped = select_targets.select_targets(*args)
+    assert targets["number"].tolist() == [9]
+    assert set(skipped["number"]) <= {7}
 
 
 def test_sortable_table():

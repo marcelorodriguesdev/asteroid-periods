@@ -18,7 +18,17 @@ data = report.load_results(settings.RESULTS_DIR)
 ## Target selection
 
 The rule is stored with every target in `config/targets.csv`. It was fixed in
-`config/search.yml` before periods were computed.
+`config/search.yml` before periods were computed. One change was made during
+the first run, also before any period existed: a candidate whose ALCDEF download
+returns HTTP 500 is skipped and listed below.
+
+```{python}
+skipped = settings.SKIPPED_CSV
+if skipped.exists():
+    import pandas as pd
+
+    display(Markdown(pd.read_csv(skipped).to_markdown(index=False)))
+```
 
 ## Parsing
 

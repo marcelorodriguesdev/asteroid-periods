@@ -120,7 +120,8 @@ def selection_rule(config: dict[str, Any], release: str) -> str:
         f"or period flag; shuffled with seed {config['seed']}; first "
         f"{s['n_targets']} with >= {s['min_sessions_in_apparition']} ALCDEF "
         f"sessions on >= {s['min_nights_in_apparition']} nights in one filter "
-        "and apparition"
+        "and apparition; a candidate whose ALCDEF download returns HTTP 500 is "
+        "skipped and recorded"
     )
 
 
@@ -130,7 +131,7 @@ def select_targets(
     config: dict[str, Any],
     raw_dir: Path,
     log_path: Path,
-) -> pd.DataFrame:
+) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Apply the rule, downloading ALCDEF files of the chosen asteroids.
 
     Parameters
@@ -149,18 +150,27 @@ def select_targets(
     Returns
     -------
     pandas.DataFrame
-        Columns ``number``, ``name``, ``selection_rule``.
+        Targets: ``number``, ``name``, ``selection_rule``.
+    pandas.DataFrame
+        Skipped candidates: ``number``, ``name``, ``error``.
     """
     selection = config["selection"]
     pool = candidate_pool(lcdb, selection)
     order = np.random.default_rng(config["seed"]).permutation(len(pool))
     rule = selection_rule(config, release)
     session = requests.Session()
-    chosen = []
+    chosen, skipped = [], []
     for row in pool.iloc[order[: selection["max_candidates"]]].itertuples():
         listing = fetch_listing(session, row.number, config, log_path)
         if listing and is_eligible(listing, selection, config["apparition_gap_days"]):
-            download_object(session, listing, raw_dir, config, log_path)
+            try:
+                download_object(session, listing, raw_dir, config, log_path)
+            except requests.HTTPError as error:
+                if error.response is None or error.response.status_code != 500:
+                    raise
+                logger.warning("Skipping %d %s: %s", row.number, listing.name, error)
+                skipped.append((row.number, listing.name, str(error)))
+                continue
             chosen.append((row.number, listing.name, rule))
             logger.info("Selected %d %s (%d)", row.number, listing.name, len(chosen))
         if len(chosen) == selection["n_targets"]:
@@ -171,4 +181,5 @@ def select_targets(
             f"{selection['max_candidates']} candidates"
         )
     table = pd.DataFrame(chosen, columns=["number", "name", "selection_rule"])
-    return table.sort_values("number").reset_index(drop=True)
+    failures = pd.DataFrame(skipped, columns=["number", "name", "error"])
+    return table.sort_values("number").reset_index(drop=True), failures

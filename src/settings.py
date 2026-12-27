@@ -11,6 +11,7 @@ PROCESSED_DIR = ROOT / "data" / "processed"
 RESULTS_DIR = ROOT / "results"
 ACCESS_LOG = ROOT / "references" / "access_log.csv"
 TARGETS_CSV = ROOT / "config" / "targets.csv"
+SKIPPED_CSV = ROOT / "config" / "skipped.csv"
 MANIFEST = ROOT / "state" / "manifest.json"
 
 

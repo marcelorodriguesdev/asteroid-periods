@@ -213,10 +213,11 @@ def run(only: list[int] | None = None, skip_recovery: bool = False) -> None:
     if settings.TARGETS_CSV.exists():
         targets = pd.read_csv(settings.TARGETS_CSV)
     else:
-        targets = select_targets(
+        targets, skipped = select_targets(
             summary, release, config, settings.RAW_DIR, settings.ACCESS_LOG
         )
         targets.to_csv(settings.TARGETS_CSV, index=False)
+        skipped.to_csv(settings.SKIPPED_CSV, index=False)
     if only is not None:
         unknown = set(only) - set(targets["number"])
         if unknown:

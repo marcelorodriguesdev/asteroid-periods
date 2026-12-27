@@ -40,6 +40,11 @@ rewrites `results/`. Requests are spaced by the delay in `config/search.yml`.
 Raw files are never modified; new data go into a new subfolder. To choose the
 targets again, delete `config/targets.csv`.
 
+During target selection only, a candidate whose ALCDEF download returns HTTP 500
+is skipped and written to `config/skipped.csv` with the error. Any other error
+stops the run. This rule was added after object 570 failed repeatedly, so the
+sample can differ if the server behaves differently on another day.
+
 Tests (no network) and lint:
 
 ```bash
