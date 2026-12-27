@@ -1,0 +1,42 @@
+---
+title: "Validation"
+---
+
+```{python}
+#| output: false
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path.cwd().parent))
+from IPython.display import HTML, Image, Markdown, display
+
+from src import report, settings
+
+data = report.load_results(settings.RESULTS_DIR)
+```
+
+## Comparison with the LCDB
+
+```{python}
+report.comparison_figure(data["validation"]).show()
+columns = ["number", "name", "period_hours", "lcdb_period_hours", "class"]
+display(HTML(report.sortable_table(data["validation"][columns].round(4))))
+```
+
+## Agreement classes
+
+| Class | Meaning |
+|---|---|
+| agrees | adopted period within the relative tolerance of the LCDB value |
+| agrees with double-period | the other candidate, or a factor of two, matches |
+| disagrees | enough data, neither matches |
+| no published period | LCDB lists none |
+| insufficient data | too few points, nights or too little phase coverage |
+
+## Synthetic recovery test
+
+Double-peaked signals with known periods, injected on the real sampling.
+
+```{python}
+Image(filename=str(settings.RESULTS_DIR / "recovery.png"))
+```

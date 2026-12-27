@@ -1,0 +1,36 @@
+---
+title: "Results"
+page-layout: full
+---
+
+```{python}
+#| output: false
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path.cwd().parent))
+from IPython.display import HTML, Image, Markdown, display
+
+from src import report, settings
+
+data = report.load_results(settings.RESULTS_DIR)
+```
+
+## Periods
+
+Click a column header to sort. One row per filter; "primary" marks the series
+used for validation. Uncertainties come from a session bootstrap around the
+periodogram peak and do not include alias ambiguity.
+
+```{python}
+display(HTML(report.sortable_table(report.periods_table(data["periods"]))))
+```
+
+## Phase-folded light curves
+
+Binned values after removing one zero point per session. Raw photometry is not
+republished; get it from [ALCDEF](https://www.alcdef.org/).
+
+```{python}
+report.fold_figure(data["folded"], data["validation"]).show()
+```

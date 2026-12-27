@@ -1,0 +1,76 @@
+---
+title: "Methods"
+---
+
+```{python}
+#| output: false
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path.cwd().parent))
+from IPython.display import HTML, Image, Markdown, display
+
+from src import report, settings
+
+data = report.load_results(settings.RESULTS_DIR)
+```
+
+## Target selection
+
+The rule is stored with every target in `config/targets.csv`. It was fixed in
+`config/search.yml` before periods were computed.
+
+## Parsing
+
+ALCDEF text (standard v2.3.0): `STARTMETADATA` … `ENDMETADATA`, then `DATA=`
+lines. Unknown keywords stop the run. The site also writes `ALLOWSHARING`,
+`LASTUPDATE` and `LCBLOCKID`, which are not in the standard. The observatory
+code (`MPCCODE`) is used as observer code; observer names are not extracted.
+
+## Deduplication and cleaning
+
+Points with the same object, JD (5 decimals), filter and magnitude band are
+duplicates; the last one read is kept. ALCDEF defines no bad-point flag. Points
+with large errors are removed, outliers are clipped about each session median,
+and very short sessions are dropped.
+
+## Time
+
+Mid-exposure JD (UTC) in the observer frame. Light-time corrections declared in
+a file are removed; none is applied. Over one apparition this leaves a small
+drift in the synodic period.
+
+```{python}
+cleaning = data["cleaning"].drop(columns="number").sum()
+display(Markdown(cleaning.rename("rows").to_frame().to_markdown()))
+```
+
+## Period search
+
+Filters are never combined. For each filter the apparition with the most points
+is analysed. Sessions do not share a magnitude zero point, so the periodogram is
+Lomb-Scargle with one shared sinusoid and one offset per session
+(`astropy.timeseries.LombScargleMultiband`). PDM was not used.
+
+## Double-period handling
+
+The peak period and twice that value are both reported. A fourth-order Fourier
+model is folded at the peak period: with two or more maxima the peak period is
+adopted, otherwise twice the peak. This assumes the usual two-maxima shape of
+elongated asteroids; it can be wrong for unusual shapes. `delta_bic_double` in
+`periods.csv` shows how strongly the data prefer the longer period.
+
+## Validation rules and constants
+
+```{python}
+display(Markdown("```yaml\n" + (settings.ROOT / "config" / "search.yml").read_text()
+                 + "```"))
+```
+
+## Software and seeds
+
+```{python}
+info = data["info"]
+versions = "\n".join(f"- {k} {v}" for k, v in info["packages"].items())
+display(Markdown(f"- Python {info['python']}\n{versions}\n- seed {info['seed']}"))
+```

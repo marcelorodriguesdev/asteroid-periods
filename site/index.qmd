@@ -1,0 +1,39 @@
+---
+title: "Asteroid rotation periods from ALCDEF photometry"
+---
+
+```{python}
+#| output: false
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path.cwd().parent))
+from IPython.display import HTML, Image, Markdown, display
+
+from src import report, settings
+
+data = report.load_results(settings.RESULTS_DIR)
+```
+
+## Scope
+
+Independent re-analysis of public time-series photometry from ALCDEF, compared
+with periods published in the Lightcurve Database (LCDB). No new period is
+claimed.
+
+```{python}
+validation = data["validation"]
+display(Markdown(
+    f"**{len(validation)} asteroids** analysed. Run date: "
+    f"{data['info']['run_date']}. LCDB release: {data['info']['lcdb_release']}."
+))
+display(Markdown(report.agreement_summary(validation).to_markdown(index=False)))
+```
+
+## Main caveat
+
+Agreement is a consistency check, **not** an independent confirmation: LCDB
+periods are often derived from the same observations that are in ALCDEF. The
+sample was also restricted to asteroids with LCDB quality U ≥ 2, periods of
+3–30 h and dense coverage, so the agreement rate does not apply to asteroids in
+general.

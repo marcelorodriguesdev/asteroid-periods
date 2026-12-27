@@ -1,0 +1,22 @@
+project:
+  type: website
+  output-dir: _site
+
+website:
+  title: "Asteroid rotation periods from ALCDEF"
+  navbar:
+    left:
+      - { href: index.qmd, text: Overview }
+      - { href: results.qmd, text: Results }
+      - { href: validation.qmd, text: Validation }
+      - { href: methods.qmd, text: Methods }
+      - { href: references.qmd, text: References }
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+
+execute:
+  echo: false
+  warning: false
