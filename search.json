@@ -1,0 +1,142 @@
+[
+  {
+    "objectID": "references.html",
+    "href": "references.html",
+    "title": "References",
+    "section": "",
+    "text": "ALCDEF. (n.d.). ALCDEF database. ALCDEF. Retrieved December 27, 2026, from https://www.alcdef.org/\nALCDEF. (n.d.). ALCDEF privacy and data policy. ALCDEF. Retrieved December 27, 2026, from https://www.alcdef.org/php/alcdef_dataPolicy.html\nALCDEF. (2024). The Asteroid Lightcurve Data Exchange Format standard (v. 2.3.0). ALCDEF. Retrieved December 27, 2026, from https://www.alcdef.org/docs/ALCDEF_Standard.pdf\nAstropy Collaboration. (2022). The Astropy Project: Sustaining and growing a community-oriented open-source project and the latest major release (v5.0) of the core package. The Astrophysical Journal, 935(2), Article 167. https://doi.org/10.3847/1538-4357/ac7c74\nAstropy Developers. (n.d.). Multiband Lomb-Scargle periodograms. Astropy. Retrieved December 27, 2026, from https://docs.astropy.org/en/stable/timeseries/lombscarglemb.html\nLomb, N. R. (1976). Least-squares frequency analysis of unequally spaced data. Astrophysics and Space Science, 39(2), 447–462. https://doi.org/10.1007/BF00648343\nMinorPlanet.info. (n.d.). Asteroid Lightcurve Database (LCDB). MinorPlanet.info. Retrieved December 27, 2026, from https://minplanobs.org/mpinfo/php/lcdb.php\nMinorPlanet.info. (2023). LCDB public release of October 1, 2023 [Data set and readme]. MinorPlanet.info. Retrieved December 27, 2026, from https://minplanobs.org/MPInfo/datazips/LCLIST_PUB_CURRENT.zip\nQuarto Development Team. (n.d.). Quarto publish action. GitHub. Retrieved December 27, 2026, from https://github.com/quarto-dev/quarto-actions/blob/main/publish/README.md\nScargle, J. D. (1982). Studies in astronomical time series analysis. II. Statistical aspects of spectral analysis of unevenly spaced data. The Astrophysical Journal, 263, 835. https://doi.org/10.1086/160554\nVanderPlas, J. T., & Ivezić, Ž. (2015). Periodograms for multiband astronomical time series. The Astrophysical Journal, 812(1), Article 18. https://doi.org/10.1088/0004-637X/812/1/18\nWarner, B. D., Harris, A. W., & Pravec, P. (2009). The asteroid lightcurve database. Icarus, 202(1), 134–146. https://doi.org/10.1016/j.icarus.2009.02.003\nVerification notes. For the journal articles, only the bibliographic metadata was checked (Crossref, accessed December 27, 2026); the full texts were not consulted. Unverified: (1) a licence allowing redistribution of ALCDEF data, because none is published on the pages consulted; (2) a literature source for the two-maxima assumption used to choose between a period and its double, because none was consulted."
+  },
+  {
+    "objectID": "methods.html",
+    "href": "methods.html",
+    "title": "Methods",
+    "section": "",
+    "text": "The rule is stored with every target in config/targets.csv. It was fixed in config/search.yml before periods were computed. One change was made during the first run, also before any period existed: a candidate whose ALCDEF download returns HTTP 500 is skipped and listed below.\n\n\n\n\n\n\n\n\n\n\nnumber\nname\nerror\n\n\n\n\n570\nKythera\n500 Server Error: Internal Server Error for url: https://www.alcdef.org/php/alcdef_GenerateALCDEFPage.php"
+  },
+  {
+    "objectID": "methods.html#target-selection",
+    "href": "methods.html#target-selection",
+    "title": "Methods",
+    "section": "",
+    "text": "The rule is stored with every target in config/targets.csv. It was fixed in config/search.yml before periods were computed. One change was made during the first run, also before any period existed: a candidate whose ALCDEF download returns HTTP 500 is skipped and listed below.\n\n\n\n\n\n\n\n\n\n\nnumber\nname\nerror\n\n\n\n\n570\nKythera\n500 Server Error: Internal Server Error for url: https://www.alcdef.org/php/alcdef_GenerateALCDEFPage.php"
+  },
+  {
+    "objectID": "methods.html#parsing",
+    "href": "methods.html#parsing",
+    "title": "Methods",
+    "section": "Parsing",
+    "text": "Parsing\nALCDEF text (standard v2.3.0): STARTMETADATA … ENDMETADATA, then DATA= lines. Unknown keywords stop the run. The site also writes ALLOWSHARING, LASTUPDATE and LCBLOCKID, which are not in the standard. The observatory code (MPCCODE) is used as observer code; observer names are not extracted."
+  },
+  {
+    "objectID": "methods.html#deduplication-and-cleaning",
+    "href": "methods.html#deduplication-and-cleaning",
+    "title": "Methods",
+    "section": "Deduplication and cleaning",
+    "text": "Deduplication and cleaning\nPoints with the same object, JD (5 decimals), filter and magnitude band are duplicates; the last one read is kept. ALCDEF defines no bad-point flag. Points with large errors are removed, outliers are clipped about each session median, and very short sessions are dropped."
+  },
+  {
+    "objectID": "methods.html#time",
+    "href": "methods.html#time",
+    "title": "Methods",
+    "section": "Time",
+    "text": "Time\nMid-exposure JD (UTC) in the observer frame. Light-time corrections declared in a file are removed; none is applied. Over one apparition this leaves a small drift in the synodic period.\n\n\n\n\n\n\nrows\n\n\n\n\npoints_parsed\n24045\n\n\nduplicates\n190\n\n\ninvalid_value\n0\n\n\nlarge_error\n0\n\n\nsigma_clipped\n110\n\n\nshort_session\n62\n\n\npoints_used\n23683"
+  },
+  {
+    "objectID": "methods.html#period-search",
+    "href": "methods.html#period-search",
+    "title": "Methods",
+    "section": "Period search",
+    "text": "Period search\nFilters are never combined. For each filter the apparition with the most points is analysed. Sessions do not share a magnitude zero point, so the periodogram is Lomb-Scargle with one shared sinusoid and one offset per session (astropy.timeseries.LombScargleMultiband). PDM was not used."
+  },
+  {
+    "objectID": "methods.html#double-period-handling",
+    "href": "methods.html#double-period-handling",
+    "title": "Methods",
+    "section": "Double-period handling",
+    "text": "Double-period handling\nThe peak period and twice that value are both reported. A fourth-order Fourier model is folded at the peak period: with two or more maxima the peak period is adopted, otherwise twice the peak. This assumes the usual two-maxima shape of elongated asteroids; it can be wrong for unusual shapes. delta_bic_double in periods.csv shows how strongly the data prefer the longer period."
+  },
+  {
+    "objectID": "methods.html#validation-rules-and-constants",
+    "href": "methods.html#validation-rules-and-constants",
+    "title": "Methods",
+    "section": "Validation rules and constants",
+    "text": "Validation rules and constants\n\n\n# Every analysis constant lives here. Units are given in the comments.\nseed: 20261227\n\nsources:\n  alcdef_search_url: https://www.alcdef.org/php/alcdef_GenerateALCDEFPage.php\n  lcdb_zip_url: https://minplanobs.org/MPInfo/datazips/LCLIST_PUB_CURRENT.zip\n  lcdb_summary_member: lc_summary_pub.txt\n\ndownload:\n  request_delay_seconds: 3.0  # pause before every request\n  timeout_seconds: 300\n  sessions_per_request: 50  # lightcurve blocks per download POST\n  user_agent: asteroid-periods-research-script\n\nselection:\n  n_targets: 15\n  number_min: 1\n  number_max: 3000\n  max_candidates: 80  # stop after this many ALCDEF lookups\n  lcdb_quality: [\"2\", \"2+\", \"3-\", \"3\"]\n  period_hours_min: 3.0\n  period_hours_max: 30.0\n  min_sessions_in_apparition: 5\n  min_nights_in_apparition: 4\n\napparition_gap_days: 90.0\n\ndedupe:\n  # Point-level key: same object, date and time, filter and magnitude band.\n  key: [object_number, jd, filter, magband]\n  jd_decimals: 5  # days; the standard asks for at least 5 decimals\n\ncleaning:\n  max_mag_error: 0.5  # magnitudes\n  sigma_clip: 5.0  # robust sigmas about the session median\n  min_points_per_session: 5\n\nperiodogram:\n  peak_period_hours_min: 1.0\n  peak_period_hours_max: 60.0\n  oversample: 5  # frequency step = 1 / (oversample * time span in days)\n  fourier_order: 4  # harmonics used to count maxima\n  min_peak_prominence_fraction: 0.15  # of the model's peak-to-peak range\n  bootstrap_samples: 100  # session block bootstrap\n  bootstrap_half_width: 3.0  # in units of 1 / time span\n\nquality:\n  min_points: 100\n  min_nights: 3\n  min_phase_coverage: 0.9  # fraction of occupied phase bins\n  phase_bins: 20\n  clean_amplitude_to_rms: 2.0  # model peak-to-peak / residual RMS\n\nvalidation:\n  period_rtol: 0.01  # relative difference counted as agreement\n\nrecovery:\n  periods_hours: [3.5, 5.0, 8.0, 12.0, 20.0, 30.0]\n  noise_mag: [0.01, 0.03, 0.1, 0.2]\n  trials: 5\n  amplitude_mag: 0.15  # semi-amplitude of the twice-per-rotation term\n  first_harmonic_mag: 0.03  # once-per-rotation term (unequal maxima)\n  offset_scatter_mag: 0.3  # random zero point per session\n\nfigures:\n  fold_bins: 100  # only binned folds are published"
+  },
+  {
+    "objectID": "methods.html#software-and-seeds",
+    "href": "methods.html#software-and-seeds",
+    "title": "Methods",
+    "section": "Software and seeds",
+    "text": "Software and seeds\n\n\n\nPython 3.12.16\nastropy 8.0.3\nnumpy 2.5.5\npandas 3.1.2\nscipy 1.18.1\nmatplotlib 3.11.2\nplotly 7.3.0\nseed 20261227"
+  },
+  {
+    "objectID": "results.html",
+    "href": "results.html",
+    "title": "Results",
+    "section": "",
+    "text": "Click a column header to sort. One row per filter; “primary” marks the series used for validation. Uncertainties come from a session bootstrap around the periodogram peak, floored at the grid resolution, and do not include alias ambiguity.\n\n\n\n\n\nNumber ↕\nName ↕\nFilter ↕\nPrimary ↕\nPoints ↕\nNights ↕\nPeriod (h) ↕\n± (h) ↕\nPeak P (h) ↕\n2 × peak (h) ↕\nLCDB (h) ↕\nAmplitude (mag) ↕\nClean fold ↕\nClass ↕\n\n\n\n\n30\nUrania\nR/R\nyes\n940\n7\n16.3881\n0.2499\n8.1941\n16.3881\n13.6860\n2.34\nyes\ninsufficient data\n\n\n141\nLumen\nGR/GR\nyes\n1060\n25\n19.9103\n0.0048\n9.9552\n19.9103\n19.8700\n0.16\nyes\nagrees\n\n\n141\nLumen\nV/V\n\n763\n5\n19.9122\n0.6255\n9.9561\n19.9122\n19.8700\n0.10\nyes\nagrees\n\n\n155\nScylla\nC/R\nyes\n1909\n10\n7.9582\n0.0033\n3.9791\n7.9582\n7.9597\n0.41\nyes\nagrees\n\n\n155\nScylla\nC/V\n\n320\n3\n7.9285\n0.2084\n3.9642\n7.9285\n7.9597\n0.16\nyes\nagrees\n\n\n221\nEos\nC/R\nyes\n2099\n11\n10.4486\n0.0433\n5.2243\n10.4486\n10.4430\n0.08\nyes\nagrees\n\n\n234\nBarbara\nC/R\nyes\n3056\n11\n26.4975\n0.1024\n13.2487\n26.4975\n26.4744\n0.14\nyes\nagrees\n\n\n515\nAthalia\nC/R\nyes\n2386\n10\n10.6316\n0.0135\n5.3158\n10.6316\n10.6360\n0.17\nyes\nagrees\n\n\n590\nTomyris\nGR/GR\nyes\n1017\n24\n5.5536\n0.0004\n2.7768\n5.5536\n5.5525\n0.40\nyes\nagrees\n\n\n706\nHirundo\nC/R\nyes\n318\n6\n22.0750\n0.5838\n11.0375\n22.0750\n22.0270\n1.18\nyes\ninsufficient data\n\n\n845\nNaema\nC/PR\nyes\n154\n7\n13.3762\n0.0638\n6.6881\n13.3762\n20.8920\n0.10\nyes\ndisagrees\n\n\n1114\nLorraine\nC/R\nyes\n2578\n10\n36.4191\n0.6910\n18.2095\n36.4191\n20.7100\n0.16\nyes\ndisagrees\n\n\n1114\nLorraine\nC/SR\n\n159\n9\n14.4257\n0.1049\n7.2128\n14.4257\n20.7100\n0.06\nyes\ndisagrees\n\n\n1343\nNicole\nC/R\nyes\n1176\n10\n14.7791\n0.1186\n7.3896\n14.7791\n14.7600\n0.21\nyes\nagrees\n\n\n1343\nNicole\nC/V\n\n316\n3\n14.5756\n0.4857\n7.2878\n14.5756\n14.7600\n0.40\nyes\ndisagrees\n\n\n1343\nNicole\nR/R\n\n175\n14\n14.7751\n0.0025\n7.3875\n14.7751\n14.7600\n0.43\nyes\nagrees\n\n\n1708\nPolit\nC/V\nyes\n518\n10\n7.5139\n0.0024\n3.7570\n7.5139\n7.5200\n0.33\nyes\nagrees\n\n\n1957\nAngara\nGR/GR\nyes\n761\n21\n7.3430\n0.0021\n3.6715\n7.3430\n3.6700\n0.03\nno\nagrees with double-period\n\n\n2358\nBahner\nGR/GR\nyes\n1067\n25\n10.8448\n0.0024\n5.4224\n10.8448\n10.8480\n0.50\nyes\nagrees\n\n\n2358\nBahner\nV/V\n\n776\n10\n17.0330\n0.2661\n8.5165\n17.0330\n10.8480\n1.20\nyes\ninsufficient data\n\n\n2507\nBobone\nGR/GR\nyes\n667\n16\n4.9856\n0.0005\n2.4928\n4.9856\n4.9860\n0.21\nyes\nagrees"
+  },
+  {
+    "objectID": "results.html#periods",
+    "href": "results.html#periods",
+    "title": "Results",
+    "section": "",
+    "text": "Click a column header to sort. One row per filter; “primary” marks the series used for validation. Uncertainties come from a session bootstrap around the periodogram peak, floored at the grid resolution, and do not include alias ambiguity.\n\n\n\n\n\nNumber ↕\nName ↕\nFilter ↕\nPrimary ↕\nPoints ↕\nNights ↕\nPeriod (h) ↕\n± (h) ↕\nPeak P (h) ↕\n2 × peak (h) ↕\nLCDB (h) ↕\nAmplitude (mag) ↕\nClean fold ↕\nClass ↕\n\n\n\n\n30\nUrania\nR/R\nyes\n940\n7\n16.3881\n0.2499\n8.1941\n16.3881\n13.6860\n2.34\nyes\ninsufficient data\n\n\n141\nLumen\nGR/GR\nyes\n1060\n25\n19.9103\n0.0048\n9.9552\n19.9103\n19.8700\n0.16\nyes\nagrees\n\n\n141\nLumen\nV/V\n\n763\n5\n19.9122\n0.6255\n9.9561\n19.9122\n19.8700\n0.10\nyes\nagrees\n\n\n155\nScylla\nC/R\nyes\n1909\n10\n7.9582\n0.0033\n3.9791\n7.9582\n7.9597\n0.41\nyes\nagrees\n\n\n155\nScylla\nC/V\n\n320\n3\n7.9285\n0.2084\n3.9642\n7.9285\n7.9597\n0.16\nyes\nagrees\n\n\n221\nEos\nC/R\nyes\n2099\n11\n10.4486\n0.0433\n5.2243\n10.4486\n10.4430\n0.08\nyes\nagrees\n\n\n234\nBarbara\nC/R\nyes\n3056\n11\n26.4975\n0.1024\n13.2487\n26.4975\n26.4744\n0.14\nyes\nagrees\n\n\n515\nAthalia\nC/R\nyes\n2386\n10\n10.6316\n0.0135\n5.3158\n10.6316\n10.6360\n0.17\nyes\nagrees\n\n\n590\nTomyris\nGR/GR\nyes\n1017\n24\n5.5536\n0.0004\n2.7768\n5.5536\n5.5525\n0.40\nyes\nagrees\n\n\n706\nHirundo\nC/R\nyes\n318\n6\n22.0750\n0.5838\n11.0375\n22.0750\n22.0270\n1.18\nyes\ninsufficient data\n\n\n845\nNaema\nC/PR\nyes\n154\n7\n13.3762\n0.0638\n6.6881\n13.3762\n20.8920\n0.10\nyes\ndisagrees\n\n\n1114\nLorraine\nC/R\nyes\n2578\n10\n36.4191\n0.6910\n18.2095\n36.4191\n20.7100\n0.16\nyes\ndisagrees\n\n\n1114\nLorraine\nC/SR\n\n159\n9\n14.4257\n0.1049\n7.2128\n14.4257\n20.7100\n0.06\nyes\ndisagrees\n\n\n1343\nNicole\nC/R\nyes\n1176\n10\n14.7791\n0.1186\n7.3896\n14.7791\n14.7600\n0.21\nyes\nagrees\n\n\n1343\nNicole\nC/V\n\n316\n3\n14.5756\n0.4857\n7.2878\n14.5756\n14.7600\n0.40\nyes\ndisagrees\n\n\n1343\nNicole\nR/R\n\n175\n14\n14.7751\n0.0025\n7.3875\n14.7751\n14.7600\n0.43\nyes\nagrees\n\n\n1708\nPolit\nC/V\nyes\n518\n10\n7.5139\n0.0024\n3.7570\n7.5139\n7.5200\n0.33\nyes\nagrees\n\n\n1957\nAngara\nGR/GR\nyes\n761\n21\n7.3430\n0.0021\n3.6715\n7.3430\n3.6700\n0.03\nno\nagrees with double-period\n\n\n2358\nBahner\nGR/GR\nyes\n1067\n25\n10.8448\n0.0024\n5.4224\n10.8448\n10.8480\n0.50\nyes\nagrees\n\n\n2358\nBahner\nV/V\n\n776\n10\n17.0330\n0.2661\n8.5165\n17.0330\n10.8480\n1.20\nyes\ninsufficient data\n\n\n2507\nBobone\nGR/GR\nyes\n667\n16\n4.9856\n0.0005\n2.4928\n4.9856\n4.9860\n0.21\nyes\nagrees"
+  },
+  {
+    "objectID": "results.html#phase-folded-light-curves",
+    "href": "results.html#phase-folded-light-curves",
+    "title": "Results",
+    "section": "Phase-folded light curves",
+    "text": "Phase-folded light curves\nBinned values after removing one zero point per session. Raw photometry is not republished; get it from ALCDEF."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Asteroid rotation periods from ALCDEF photometry",
+    "section": "",
+    "text": "Independent re-analysis of public time-series photometry from ALCDEF, compared with periods published in the Lightcurve Database (LCDB). No new period is claimed.\n\n\n15 asteroids analysed. Run date: 2026-12-27. LCDB release: Oct 01, 2023.\n\n\n\n\n\nclass\nasteroids\n\n\n\n\nagrees\n10\n\n\ninsufficient data\n2\n\n\ndisagrees\n2\n\n\nagrees with double-period\n1"
+  },
+  {
+    "objectID": "index.html#scope",
+    "href": "index.html#scope",
+    "title": "Asteroid rotation periods from ALCDEF photometry",
+    "section": "",
+    "text": "Independent re-analysis of public time-series photometry from ALCDEF, compared with periods published in the Lightcurve Database (LCDB). No new period is claimed.\n\n\n15 asteroids analysed. Run date: 2026-12-27. LCDB release: Oct 01, 2023.\n\n\n\n\n\nclass\nasteroids\n\n\n\n\nagrees\n10\n\n\ninsufficient data\n2\n\n\ndisagrees\n2\n\n\nagrees with double-period\n1"
+  },
+  {
+    "objectID": "index.html#main-caveat",
+    "href": "index.html#main-caveat",
+    "title": "Asteroid rotation periods from ALCDEF photometry",
+    "section": "Main caveat",
+    "text": "Main caveat\nAgreement is a consistency check, not an independent confirmation: LCDB periods are often derived from the same observations that are in ALCDEF. The sample was also restricted to asteroids with LCDB quality U ≥ 2, periods of 3–30 h and dense coverage, so the agreement rate does not apply to asteroids in general."
+  },
+  {
+    "objectID": "validation.html",
+    "href": "validation.html",
+    "title": "Validation",
+    "section": "",
+    "text": "number ↕\nname ↕\nperiod_hours ↕\nlcdb_period_hours ↕\nclass ↕\n\n\n\n\n30\nUrania\n16.3881\n13.686\ninsufficient data\n\n\n141\nLumen\n19.9103\n19.87\nagrees\n\n\n155\nScylla\n7.9582\n7.9597\nagrees\n\n\n221\nEos\n10.4486\n10.443\nagrees\n\n\n234\nBarbara\n26.4975\n26.4744\nagrees\n\n\n515\nAthalia\n10.6316\n10.636\nagrees\n\n\n590\nTomyris\n5.5536\n5.5525\nagrees\n\n\n706\nHirundo\n22.075\n22.027\ninsufficient data\n\n\n845\nNaema\n13.3762\n20.892\ndisagrees\n\n\n1114\nLorraine\n36.4191\n20.71\ndisagrees\n\n\n1343\nNicole\n14.7791\n14.76\nagrees\n\n\n1708\nPolit\n7.5139\n7.52\nagrees\n\n\n1957\nAngara\n7.343\n3.67\nagrees with double-period\n\n\n2358\nBahner\n10.8448\n10.848\nagrees\n\n\n2507\nBobone\n4.9856\n4.986\nagrees"
+  },
+  {
+    "objectID": "validation.html#comparison-with-the-lcdb",
+    "href": "validation.html#comparison-with-the-lcdb",
+    "title": "Validation",
+    "section": "",
+    "text": "number ↕\nname ↕\nperiod_hours ↕\nlcdb_period_hours ↕\nclass ↕\n\n\n\n\n30\nUrania\n16.3881\n13.686\ninsufficient data\n\n\n141\nLumen\n19.9103\n19.87\nagrees\n\n\n155\nScylla\n7.9582\n7.9597\nagrees\n\n\n221\nEos\n10.4486\n10.443\nagrees\n\n\n234\nBarbara\n26.4975\n26.4744\nagrees\n\n\n515\nAthalia\n10.6316\n10.636\nagrees\n\n\n590\nTomyris\n5.5536\n5.5525\nagrees\n\n\n706\nHirundo\n22.075\n22.027\ninsufficient data\n\n\n845\nNaema\n13.3762\n20.892\ndisagrees\n\n\n1114\nLorraine\n36.4191\n20.71\ndisagrees\n\n\n1343\nNicole\n14.7791\n14.76\nagrees\n\n\n1708\nPolit\n7.5139\n7.52\nagrees\n\n\n1957\nAngara\n7.343\n3.67\nagrees with double-period\n\n\n2358\nBahner\n10.8448\n10.848\nagrees\n\n\n2507\nBobone\n4.9856\n4.986\nagrees"
+  },
+  {
+    "objectID": "validation.html#agreement-classes",
+    "href": "validation.html#agreement-classes",
+    "title": "Validation",
+    "section": "Agreement classes",
+    "text": "Agreement classes\n\n\n\n\n\n\n\nClass\nMeaning\n\n\n\n\nagrees\nadopted period within the relative tolerance of the LCDB value\n\n\nagrees with double-period\nthe other candidate, or a factor of two, matches\n\n\ndisagrees\nenough data, neither matches\n\n\nno published period\nLCDB lists none\n\n\ninsufficient data\ntoo few points, nights or too little phase coverage"
+  },
+  {
+    "objectID": "validation.html#synthetic-recovery-test",
+    "href": "validation.html#synthetic-recovery-test",
+    "title": "Validation",
+    "section": "Synthetic recovery test",
+    "text": "Synthetic recovery test\nDouble-peaked signals with known periods, injected on the real sampling."
+  }
+]
