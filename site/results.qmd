@@ -20,7 +20,8 @@ data = report.load_results(settings.RESULTS_DIR)
 
 Click a column header to sort. One row per filter; "primary" marks the series
 used for validation. Uncertainties come from a session bootstrap around the
-periodogram peak and do not include alias ambiguity.
+periodogram peak, floored at the grid resolution, and do not include alias
+ambiguity.
 
 ```{python}
 display(HTML(report.sortable_table(report.periods_table(data["periods"]))))

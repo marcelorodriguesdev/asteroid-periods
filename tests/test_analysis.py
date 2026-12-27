@@ -54,6 +54,7 @@ def test_period_uncertainty_is_reproducible(series, config):
     search = config["periodogram"]
     first = pg.period_uncertainty(series, 8.0, search, seed=3)
     assert first == pg.period_uncertainty(series, 8.0, search, seed=3)
+    assert first > 0
 
 
 def test_fold_binned(series):

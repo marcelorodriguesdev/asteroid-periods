@@ -234,7 +234,8 @@ def period_uncertainty(
 ) -> float:
     """Session block bootstrap of the periodogram peak near ``frequency``.
 
-    Aliases outside the window are not represented.
+    Aliases outside the window are not represented. The result is never smaller
+    than the quantisation error of the local frequency grid (step / sqrt(12)).
 
     Parameters
     ----------
@@ -265,7 +266,8 @@ def period_uncertainty(
         labels = np.repeat(np.arange(len(picks)), [len(members[i]) for i in picks])
         sample = Series(series.time[rows], series.mag[rows], series.error[rows], labels)
         periods.append(24.0 / local[np.argmax(power_spectrum(sample, local))])
-    return float(np.std(periods, ddof=1))
+    floor = 24.0 * step / frequency**2 / np.sqrt(12)
+    return float(max(np.std(periods, ddof=1), floor))
 
 
 def phase_coverage(time: np.ndarray, period_hours: float, bins: int) -> float:
