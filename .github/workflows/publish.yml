@@ -10,8 +10,13 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    # Waits for the required reviewer of this environment.
+    environment: production
+    concurrency:
+      group: gh-pages
+      cancel-in-progress: false
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
@@ -21,6 +26,8 @@ jobs:
       - run: ruff format --check .
       - run: pytest -q
       - uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: "1.11.10"
       - uses: quarto-dev/quarto-actions/publish@v2
         with:
           target: gh-pages

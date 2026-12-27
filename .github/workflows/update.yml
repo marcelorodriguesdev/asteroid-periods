@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 jobs:
-  analisar:
+  analyze:
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -18,7 +18,7 @@ jobs:
     outputs:
       pr: ${{ steps.pr.outputs.url }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           ref: main
       - uses: actions/setup-python@v7
@@ -58,11 +58,15 @@ jobs:
             --title "Period update: $CHANGED" --body-file "$RUNNER_TEMP/body.md")
           echo "url=$url" >> "$GITHUB_OUTPUT"
 
-  publicar:
-    needs: analisar
-    if: needs.analisar.outputs.pr != ''
+  publish:
+    needs: analyze
+    if: needs.analyze.outputs.pr != ''
     runs-on: ubuntu-latest
-    environment: publicacao
+    # Approve this job only after the pull request is merged.
+    environment: production
+    concurrency:
+      group: gh-pages
+      cancel-in-progress: false
     permissions:
       contents: write
       pull-requests: read
@@ -70,9 +74,9 @@ jobs:
       - name: Require the pull request to be merged
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PR: ${{ needs.analisar.outputs.pr }}
+          PR: ${{ needs.analyze.outputs.pr }}
         run: test "$(gh pr view "$PR" --json state --jq .state)" = "MERGED"
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           ref: main
       - uses: actions/setup-python@v7
@@ -81,6 +85,8 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: "1.11.10"
       - uses: quarto-dev/quarto-actions/publish@v2
         with:
           target: gh-pages

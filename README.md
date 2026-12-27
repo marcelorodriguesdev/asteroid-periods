@@ -102,26 +102,25 @@ See [references/references.md](references/references.md) and the access log in
 
 ## Updates (prepared, not active)
 
-`.github/workflows/update.yml` runs only when started by hand. Job `analisar`
-checks ALCDEF, reruns changed targets and opens a pull request. Job `publicar`
-waits for approval of the `publicacao` environment and publishes only if that
+`.github/workflows/update.yml` runs only when started by hand. Job `analyze`
+checks ALCDEF, reruns changed targets and opens a pull request. Job `publish`
+waits for approval of the `production` environment and publishes only if that
 pull request is merged: merge first, then approve.
 
-Note that `publish.yml` also publishes on every push to `main`, including a
-merge. The pull request review is then the real gate. Remove the `push` trigger
-if publication must always wait for the environment approval.
+`publish.yml` also runs on every push to `main`, and its job waits for the same
+`production` approval.
 
 ### Manual setup steps
 
-1. Settings > Environments > publicacao > Required reviewers: add the
-   repository owner.
+1. Settings > Environments > production > Required reviewers: add the
+   repository owner. Without a reviewer, both publish jobs run without approval.
 2. Settings > Branches: rule on `main` requiring 1 approved PR before merge.
    (A sole owner cannot approve their own PR; PRs opened by the workflow can be
    approved.)
 3. Settings > Notifications: choose to receive workflow emails only on failure,
    if preferred.
 4. Settings > Actions > General > Workflow permissions: allow GitHub Actions to
-   create and approve pull requests (needed by `analisar`).
+   create and approve pull requests (needed by `analyze`).
 5. In a fork: run `quarto publish gh-pages site` once from your machine to
    create the `gh-pages` branch, then select it under Settings > Pages.
 
