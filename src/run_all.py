@@ -258,12 +258,6 @@ def run(only: list[int] | None = None, skip_recovery: bool = False) -> None:
     validation.to_csv(out / "validation.csv", index=False, float_format="%.6f")
     stats_table.to_csv(out / "cleaning.csv", index=False)
     folded.to_csv(out / "folded.csv", index=False, float_format="%.5f")
-    report.save_fold_grid(folded, validation, out / "figures" / "folded.png")
-    if not skip_recovery and only is None:
-        trials = run_recovery(templates, config)
-        trials.to_csv(out / "recovery.csv", index=False, float_format="%.6f")
-        report.save_recovery_plot(trials, out / "recovery.png")
-
     info = {
         "run_date": datetime.now(UTC).date().isoformat(),
         "seed": config["seed"],
@@ -273,6 +267,13 @@ def run(only: list[int] | None = None, skip_recovery: bool = False) -> None:
         "python": platform.python_version(),
         "packages": {name: version(name) for name in PACKAGES},
     }
+    source = report.source_line(info)
+    report.save_fold_grid(folded, validation, source, out / "figures" / "folded.png")
+    if not skip_recovery and only is None:
+        trials = run_recovery(templates, config)
+        trials.to_csv(out / "recovery.csv", index=False, float_format="%.6f")
+        report.save_recovery_plot(trials, source, out / "recovery.png")
+
     (out / "run_info.json").write_text(json.dumps(info, indent=2) + "\n")
     settings.MANIFEST.parent.mkdir(exist_ok=True)
     settings.MANIFEST.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")

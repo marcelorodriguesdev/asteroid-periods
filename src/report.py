@@ -6,14 +6,23 @@ import json
 import sys
 from pathlib import Path
 
-import matplotlib
-
-matplotlib.use("Agg")
-
-import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
+from matplotlib.figure import Figure
+
+from src import chart_style
+from src import validate_lcdb as validate
+
+MODEL_COLOR = "#c1272d"
+PERIOD_TICKS = (2, 3, 5, 10, 20, 30, 50)
+CLASS_STYLES = {
+    validate.AGREES: ("#1f5fa8", "circle"),
+    validate.AGREES_DOUBLE: ("#d9822b", "square"),
+    validate.DISAGREES: ("#c1272d", "diamond"),
+    validate.INSUFFICIENT: ("#7a7a7a", "triangle-up"),
+    validate.NO_PUBLISHED: ("#5b8c2a", "x"),
+}
 
 _SORT_SCRIPT = """<script>
 document.querySelectorAll("table.sortable th").forEach(function (th) {
@@ -130,6 +139,30 @@ def agreement_summary(validation: pd.DataFrame) -> pd.DataFrame:
     return counts.rename_axis("class").reset_index(name="asteroids")
 
 
+def source_line(info: dict) -> str:
+    """Name the data sources and dates shown under every chart.
+
+    Parameters
+    ----------
+    info : dict
+        Content of ``results/run_info.json``.
+
+    Returns
+    -------
+    str
+        One line of text.
+    """
+    return (
+        f"Data: ALCDEF (retrieved {info['run_date']}); "
+        f"LCDB release {info['lcdb_release']}"
+    )
+
+
+def _wrapped(source: str) -> str:
+    """Break the source line so that it fits on a phone screen."""
+    return source.replace("; ", ";<br>")
+
+
 def _model_line(part: pd.DataFrame) -> tuple[np.ndarray, np.ndarray]:
     """Phase and model arrays with NaN wherever phase bins are missing."""
     phase = part["phase"].to_numpy(float)
@@ -145,7 +178,9 @@ def _model_line(part: pd.DataFrame) -> tuple[np.ndarray, np.ndarray]:
     )
 
 
-def fold_figure(folded: pd.DataFrame, validation: pd.DataFrame) -> go.Figure:
+def fold_figure(
+    folded: pd.DataFrame, validation: pd.DataFrame, source: str
+) -> go.Figure:
     """Interactive phase-folded light curve with an asteroid selector.
 
     Parameters
@@ -154,6 +189,8 @@ def fold_figure(folded: pd.DataFrame, validation: pd.DataFrame) -> go.Figure:
         Content of ``results/folded.csv``; phase in cycles, magnitudes.
     validation : pandas.DataFrame
         Content of ``results/validation.csv``; periods in hours.
+    source : str
+        Data source and date.
 
     Returns
     -------
@@ -167,17 +204,15 @@ def fold_figure(folded: pd.DataFrame, validation: pd.DataFrame) -> go.Figure:
     for index, number in enumerate(numbers):
         part = folded[folded["number"] == number]
         row = info.loc[number]
-        label = (
-            f"({number}) {row['name']}: P = {row['period_hours']:.4f} h "
-            f"[{row['filter']}], {row['class']}"
-        )
+        label = f"({number}) {row['name']}: {row['period_hours']:.3f} h"
         figure.add_trace(
             go.Scatter(
                 x=part["phase"],
                 y=part["mag"],
                 error_y={"array": part["mag_std"], "thickness": 0.8},
                 mode="markers",
-                name="binned data",
+                name="Data",
+                marker={"color": chart_style.INK, "size": 5},
                 customdata=part["n"],
                 hovertemplate="phase %{x:.3f}<br>%{y:.3f} mag<br>n=%{customdata}",
                 visible=index == 0,
@@ -189,36 +224,46 @@ def fold_figure(folded: pd.DataFrame, validation: pd.DataFrame) -> go.Figure:
                 x=line_phase,
                 y=line_model,
                 mode="lines",
-                name="Fourier model",
+                name="Model",
+                line={"color": MODEL_COLOR},
                 visible=index == 0,
             )
         )
         shown = [i // 2 == index for i in range(2 * len(numbers))]
         buttons.append(
-            {
-                "label": label,
-                "method": "update",
-                "args": [{"visible": shown}],
-            }
+            {"label": label, "method": "update", "args": [{"visible": shown}]}
         )
+    chart_style.style_plotly(figure, 600, _wrapped(source))
+    # Two source lines hang below the axis title instead of covering it.
+    figure.update_annotations(yanchor="top", yshift=-68)
     figure.update_layout(
-        title=None if buttons else "No light curves",
-        updatemenus=[{"buttons": buttons, "x": 0, "y": 1.2, "xanchor": "left"}],
-        xaxis_title="Rotation phase (cycles)",
-        yaxis_title="Magnitude, session offsets removed",
+        title={"text": "Magnitude vs Rotation Phase", "y": 0.92},
+        updatemenus=[
+            {
+                "buttons": buttons,
+                "x": 0,
+                "xanchor": "left",
+                "y": 1.12,
+                "yanchor": "bottom",
+            }
+        ],
+        xaxis_title="Rotation phase [cycles]",
+        yaxis_title="Relative magnitude [mag]",
         yaxis_autorange="reversed",
-        margin={"t": 90},
+        margin={"t": 170, "b": 110},
     )
     return figure
 
 
-def comparison_figure(validation: pd.DataFrame) -> go.Figure:
+def comparison_figure(validation: pd.DataFrame, source: str) -> go.Figure:
     """Measured against published periods, with 1:1, 2:1 and 1:2 lines.
 
     Parameters
     ----------
     validation : pandas.DataFrame
         Content of ``results/validation.csv``; periods in hours.
+    source : str
+        Data source and date.
 
     Returns
     -------
@@ -227,37 +272,65 @@ def comparison_figure(validation: pd.DataFrame) -> go.Figure:
     """
     data = validation.dropna(subset=["period_hours", "lcdb_period_hours"])
     figure = go.Figure()
-    for name, part in data.groupby("class"):
+    for name, (color, symbol) in CLASS_STYLES.items():
+        part = data[data["class"] == name]
+        if part.empty:
+            continue
+        named = name != validate.AGREES
         figure.add_trace(
             go.Scatter(
                 x=part["lcdb_period_hours"],
                 y=part["period_hours"],
-                mode="markers",
-                name=name,
+                mode="markers+text" if named else "markers",
+                name=f"{name.capitalize()} ({len(part)})",
                 text=part["name"],
+                textposition="middle right",
+                marker={
+                    "color": color,
+                    "symbol": symbol,
+                    "size": 11,
+                    "line": {"color": "white", "width": 1},
+                },
                 hovertemplate="%{text}<br>LCDB %{x:.4f} h<br>here %{y:.4f} h",
             )
         )
-    limits = np.array([1.0, 60.0])
-    for factor, dash in ((1, "solid"), (2, "dot"), (0.5, "dot")):
+    values = data[["period_hours", "lcdb_period_hours"]].to_numpy()
+    low, high = (values.min(), values.max()) if len(values) else (3.0, 30.0)
+    limits = np.array([low / 1.3, high * 1.3])
+    lines = (
+        (1.0, "solid", "Equal periods", True),
+        (2.0, "dot", "Factor of two", True),
+        (0.5, "dot", "Factor of two", False),
+    )
+    for factor, dash, name, listed in lines:
         figure.add_trace(
             go.Scatter(
                 x=limits,
                 y=factor * limits,
                 mode="lines",
-                name=f"{factor}:1",
+                name=name,
+                showlegend=listed,
                 line={"dash": dash, "width": 1, "color": "gray"},
+                hoverinfo="skip",
             )
         )
+    chart_style.style_plotly(figure, 700, _wrapped(source))
+    # Two source lines hang below the axis title instead of covering it.
+    figure.update_annotations(yanchor="top", yshift=-68)
+    for axis in ("x", "y"):
+        chart_style.set_plotly_log_axis(figure, axis, PERIOD_TICKS)
     figure.update_layout(
-        xaxis={"title": "LCDB period (h)", "type": "log"},
-        yaxis={"title": "This work (h)", "type": "log"},
+        title={"text": "Measured vs Published Period", "y": 0.93},
+        legend={"title": {"text": "Agreement with the LCDB", "side": "top"}},
+        xaxis_title="LCDB period [hours]",
+        yaxis_title="Period, this work [hours]",
+        margin={"t": 230, "b": 110},
     )
     return figure
 
 
-def save_fold_grid(folded: pd.DataFrame, validation: pd.DataFrame, path: Path) -> None:
-    """Save the main figure: one binned fold per asteroid.
+def fold_grid(folded: pd.DataFrame, validation: pd.DataFrame, source: str) -> Figure:
+    """Build the main figure: one binned fold per asteroid.
 
     Parameters
     ----------
@@ -265,66 +338,135 @@ def save_fold_grid(folded: pd.DataFrame, validation: pd.DataFrame, path: Path) -
         Binned folds (phase in cycles, magnitudes).
     validation : pandas.DataFrame
         Validation table (periods in hours).
-    path : Path
-        PNG output.
+    source : str
+        Data source and date.
+
+    Returns
+    -------
+    matplotlib.figure.Figure
+        Grid with the legend above the panels.
     """
     numbers = list(folded["number"].unique())
     columns = 3
     rows = max(1, int(np.ceil(len(numbers) / columns)))
-    figure, axes = plt.subplots(rows, columns, figsize=(12, 2.6 * rows), squeeze=False)
+    height = 2.6 * rows + 1.2
+    figure, panels = chart_style.new_static_grid(rows, columns, 12, height)
     info = validation.set_index("number")
-    for axis in axes.flat:
-        axis.set_visible(False)
-    for axis, number in zip(axes.flat, numbers, strict=False):
+    for axes in panels[len(numbers) :]:
+        axes.set_visible(False)
+    for axes, number in zip(panels, numbers, strict=False):
         part = folded[folded["number"] == number]
         row = info.loc[number]
-        axis.set_visible(True)
-        axis.plot(part["phase"], part["mag"], ".", color="black", markersize=3)
-        axis.plot(*_model_line(part), color="tab:red", linewidth=1)
-        axis.invert_yaxis()
-        axis.set_title(
-            f"({number}) {row['name']}  {row['period_hours']:.3f} h\n{row['class']}",
-            fontsize=9,
+        axes.plot(
+            part["phase"],
+            part["mag"],
+            "o",
+            color=chart_style.INK,
+            markersize=2.5,
+            label="Binned data",
         )
-        axis.set_xlabel("phase (cycles)", fontsize=8)
-        axis.set_ylabel("mag", fontsize=8)
-    figure.tight_layout()
-    figure.savefig(path, dpi=130)
-    plt.close(figure)
+        axes.plot(*_model_line(part), color=MODEL_COLOR, label="Fourier model")
+        axes.invert_yaxis()
+        axes.set_title(
+            f"({number}) {row['name']}  {row['period_hours']:.3f} h\n{row['class']}",
+            fontsize=chart_style.TICK_SIZE,
+        )
+    figure.suptitle(
+        "Magnitude vs Rotation Phase",
+        fontsize=chart_style.TITLE_SIZE,
+        color=chart_style.INK,
+    )
+    figure.supylabel("Relative magnitude [mag]", fontsize=chart_style.LABEL_SIZE)
+    figure.supxlabel("Rotation phase [cycles]", fontsize=chart_style.LABEL_SIZE)
+    if numbers:
+        figure.legend(
+            *panels[0].get_legend_handles_labels(),
+            loc="upper center",
+            bbox_to_anchor=(0.5, 1 - 0.4 / height),
+            ncols=2,
+            frameon=False,
+            fontsize=chart_style.TICK_SIZE,
+        )
+    figure.text(
+        0.99,
+        0.002,
+        source,
+        ha="right",
+        va="bottom",
+        style="italic",
+        fontsize=chart_style.NOTE_SIZE,
+        color=chart_style.INK,
+    )
+    # Keep two bands free: title and legend above, source line below.
+    top = 1 - 0.75 / height
+    figure.get_layout_engine().set(rect=(0, 0.012, 1, top - 0.012))
+    return figure
 
 
-def save_recovery_plot(recovery: pd.DataFrame, path: Path) -> None:
+def save_fold_grid(
+    folded: pd.DataFrame, validation: pd.DataFrame, source: str, path: Path
+) -> None:
+    """Save the figure of :func:`fold_grid` as PNG.
+
+    Parameters
+    ----------
+    folded, validation : pandas.DataFrame
+        Result tables.
+    source : str
+        Data source and date.
+    path : Path
+        PNG output.
+    """
+    fold_grid(folded, validation, source).savefig(path)
+
+
+def save_recovery_plot(recovery: pd.DataFrame, source: str, path: Path) -> None:
     """Save the recovery rate as a function of period and noise.
 
     Parameters
     ----------
     recovery : pandas.DataFrame
         Trial table with ``period_hours``, ``noise_mag`` and ``success``.
+    source : str
+        Data source and date.
     path : Path
         PNG output.
     """
     rate = recovery.pivot_table(
         index="noise_mag", columns="period_hours", values="success", aggfunc="mean"
     )
-    figure, axis = plt.subplots(figsize=(7, 4))
-    image = axis.imshow(rate.to_numpy(float), vmin=0, vmax=1, origin="lower")
-    axis.set_xticks(range(len(rate.columns)), [f"{v:g}" for v in rate.columns])
-    axis.set_yticks(range(len(rate.index)), [f"{v:g}" for v in rate.index])
-    axis.set_xlabel("Injected period (h)")
-    axis.set_ylabel("Noise (mag)")
+    figure, axes = chart_style.new_static_figure(8, 5)
+    image = axes.imshow(
+        rate.to_numpy(float),
+        vmin=0,
+        vmax=1,
+        origin="lower",
+        cmap="Blues",
+        aspect="auto",
+    )
+    axes.set_xticks(range(len(rate.columns)), [f"{v:g}" for v in rate.columns])
+    axes.set_yticks(range(len(rate.index)), [f"{v:g}" for v in rate.index])
+    axes.tick_params(which="both", length=0)
     for (i, j), value in np.ndenumerate(rate.to_numpy(float)):
-        axis.text(
+        axes.text(
             j,
             i,
             f"{value:.0%}",
             ha="center",
             va="center",
-            color="black" if value > 0.6 else "white",
+            color="white" if value > 0.6 else chart_style.INK,
         )
-    figure.colorbar(image, label="Recovery rate")
-    figure.tight_layout()
-    figure.savefig(path, dpi=130)
-    plt.close(figure)
+    figure.colorbar(image, label="Recovery rate [fraction]")
+    chart_style.label_static(
+        axes,
+        "Recovery Rate by Injected Period and Noise",
+        "Injected period [hours]",
+        "Noise [mag]",
+    )
+    chart_style.add_static_source(
+        figure, "Synthetic signals on real observation times. " + source
+    )
+    figure.savefig(path)
 
 
 def period_diff(old: pd.DataFrame, new: pd.DataFrame) -> str:

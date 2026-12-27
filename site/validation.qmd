@@ -18,7 +18,8 @@ data = report.load_results(settings.RESULTS_DIR)
 ## Comparison with the LCDB
 
 ```{python}
-report.comparison_figure(data["validation"]).show()
+source = report.source_line(data["info"])
+report.comparison_figure(data["validation"], source).show()
 columns = ["number", "name", "period_hours", "lcdb_period_hours", "class"]
 display(HTML(report.sortable_table(data["validation"][columns].round(4))))
 ```

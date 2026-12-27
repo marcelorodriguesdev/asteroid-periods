@@ -5,6 +5,7 @@ import numpy as np
 import pandas as pd
 import pytest
 import requests
+from matplotlib.backends.backend_agg import FigureCanvasAgg
 
 from src import monitor, report, run_all, select_targets, settings
 from tests import fakes
@@ -100,13 +101,13 @@ def test_sortable_table():
 
 def test_figures(validation_table, folded_table, tmp_path):
     assert report.agreement_summary(validation_table)["asteroids"].sum() == 1
-    assert len(report.fold_figure(folded_table, validation_table).data) == 2
-    assert len(report.comparison_figure(validation_table).data) == 4
-    report.save_fold_grid(folded_table, validation_table, tmp_path / "f.png")
+    assert len(report.fold_figure(folded_table, validation_table, "src").data) == 2
+    assert len(report.comparison_figure(validation_table, "src").data) == 4
+    report.save_fold_grid(folded_table, validation_table, "src", tmp_path / "f.png")
     recovery = pd.DataFrame(
         {"period_hours": [6.0], "noise_mag": [0.1], "success": [True]}
     )
-    report.save_recovery_plot(recovery, tmp_path / "r.png")
+    report.save_recovery_plot(recovery, "src", tmp_path / "r.png")
     assert (tmp_path / "f.png").stat().st_size > 0
     assert (tmp_path / "r.png").stat().st_size > 0
 
@@ -215,8 +216,22 @@ def test_report_main(validation_table, tmp_path, monkeypatch, capsys):
 
 
 def test_fold_model_line_breaks_at_gaps(validation_table, folded_table):
-    full = report.fold_figure(folded_table, validation_table).data[1]
+    full = report.fold_figure(folded_table, validation_table, "src").data[1]
     assert not np.isnan(np.asarray(full.y, float)).any()
     gapped = folded_table.drop(index=[4, 5])
-    line = report.fold_figure(gapped, validation_table).data[1]
+    line = report.fold_figure(gapped, validation_table, "src").data[1]
     assert np.isnan(np.asarray(line.y, float)).sum() == 1
+
+
+def test_source_line_and_grid_legend_outside_panels(validation_table, folded_table):
+    info = {"run_date": "2000-01-01", "lcdb_release": "x"}
+    assert "2000-01-01" in report.source_line(info)
+    figure = report.fold_grid(folded_table, validation_table, "src")
+    FigureCanvasAgg(figure).draw()
+    legend = figure.legends[0].get_window_extent()
+    assert legend.y1 <= figure._suptitle.get_window_extent().y0
+    assert all(
+        legend.y0 >= axes.get_window_extent().y1
+        for axes in figure.axes
+        if axes.get_visible()
+    )

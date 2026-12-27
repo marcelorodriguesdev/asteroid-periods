@@ -33,5 +33,6 @@ Binned values after removing one zero point per session. Raw photometry is not
 republished; get it from [ALCDEF](https://www.alcdef.org/).
 
 ```{python}
-report.fold_figure(data["folded"], data["validation"]).show()
+source = report.source_line(data["info"])
+report.fold_figure(data["folded"], data["validation"], source).show()
 ```
