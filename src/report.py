@@ -130,6 +130,21 @@ def agreement_summary(validation: pd.DataFrame) -> pd.DataFrame:
     return counts.rename_axis("class").reset_index(name="asteroids")
 
 
+def _model_line(part: pd.DataFrame) -> tuple[np.ndarray, np.ndarray]:
+    """Phase and model arrays with NaN wherever phase bins are missing."""
+    phase = part["phase"].to_numpy(float)
+    model = part["model"].to_numpy(float)
+    steps = np.diff(phase)
+    if len(steps) == 0:
+        return phase, model
+    # Neighbouring bin centres are one bin width apart, the smallest step.
+    gaps = np.flatnonzero(steps > 1.5 * steps.min()) + 1
+    return (
+        np.insert(phase, gaps, (phase[gaps - 1] + phase[gaps]) / 2),
+        np.insert(model, gaps, np.nan),
+    )
+
+
 def fold_figure(folded: pd.DataFrame, validation: pd.DataFrame) -> go.Figure:
     """Interactive phase-folded light curve with an asteroid selector.
 
@@ -168,10 +183,11 @@ def fold_figure(folded: pd.DataFrame, validation: pd.DataFrame) -> go.Figure:
                 visible=index == 0,
             )
         )
+        line_phase, line_model = _model_line(part)
         figure.add_trace(
             go.Scatter(
-                x=part["phase"],
-                y=part["model"],
+                x=line_phase,
+                y=line_model,
                 mode="lines",
                 name="Fourier model",
                 visible=index == 0,
@@ -264,7 +280,7 @@ def save_fold_grid(folded: pd.DataFrame, validation: pd.DataFrame, path: Path) -
         row = info.loc[number]
         axis.set_visible(True)
         axis.plot(part["phase"], part["mag"], ".", color="black", markersize=3)
-        axis.plot(part["phase"], part["model"], color="tab:red", linewidth=1)
+        axis.plot(*_model_line(part), color="tab:red", linewidth=1)
         axis.invert_yaxis()
         axis.set_title(
             f"({number}) {row['name']}  {row['period_hours']:.3f} h\n{row['class']}",

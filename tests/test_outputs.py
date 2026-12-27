@@ -1,6 +1,7 @@
 import dataclasses
 import json
 
+import numpy as np
 import pandas as pd
 import pytest
 import requests
@@ -211,3 +212,11 @@ def test_report_main(validation_table, tmp_path, monkeypatch, capsys):
     monkeypatch.setattr("sys.argv", ["report", str(path), str(path)])
     report.main()
     assert "No period" in capsys.readouterr().out
+
+
+def test_fold_model_line_breaks_at_gaps(validation_table, folded_table):
+    full = report.fold_figure(folded_table, validation_table).data[1]
+    assert not np.isnan(np.asarray(full.y, float)).any()
+    gapped = folded_table.drop(index=[4, 5])
+    line = report.fold_figure(gapped, validation_table).data[1]
+    assert np.isnan(np.asarray(line.y, float)).sum() == 1
